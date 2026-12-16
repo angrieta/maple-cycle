@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
 <title>검밑솔 보스 공략 | 메이프루</title>
 <meta name="description" content="검밑솔 보스 8종의 공격 장면과 패턴별 회피 위치를 함께 봐요. 한국 메이플스토리 솔로 공략.">
 <meta name="theme-color" content="#fffaf0">
@@ -922,7 +923,7 @@ function clipNote(id,item){
  if(item.kind==='범위 분석')return '네모는 공격 범위를 설명하기 위해 덧그린 표시예요.';
  return '촬영 시기에 따라 화면과 예고 표시가 조금 다를 수 있어요.';
 }
-function showClip(n){
+function showClip(n,alternate=false){
  stopMedia();
  currentClip=n;
  const choices=scenes[pat.scene], [id,label,watch]=choices[n],item=mediaIndex[id];
@@ -946,6 +947,10 @@ function showClip(n){
  function fail(){
   if(!active)return;
   releaseMedia();
+  if(!alternate&&n===0&&choices.length>1){
+   const candidate=choices.findIndex(([key],index)=>index>0&&mediaIndex[key].by.split(' · ')[0]!==item.by.split(' · ')[0]);
+   if(candidate>0){showClip(candidate,true);return}
+  }
   placeholder();set('clipKind','공격 전 그림');
   if($('cinema').open)magnify(false);
   msg.hidden=false;msg.textContent='장면을 불러오지 못했어요.';
@@ -992,6 +997,7 @@ function showClip(n){
   el.preload='auto';el.onloadeddata=ready;el.oncanplay=ready;
   if(id==='iluc30')el.onloadedmetadata=()=>{if(active&&el.duration>9)el.currentTime=el.duration-8};
  }else{
+  el.referrerPolicy='no-referrer';
   el.alt=pat.name+' · '+watch;el.onload=ready;
  }
  el.onerror=fail;
