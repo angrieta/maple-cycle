@@ -422,6 +422,29 @@ body:has(#study[open]){overflow:hidden}
 #movie span{margin-left:auto;text-align:right;font-weight:690;font-size:14px;color:#84502b}
 #movie:hover{box-shadow:inset 0 0 0 1px #d88f4e}
 @media(max-width:480px){#movie{font-size:14px;padding:10px 7px;gap:5px}#movie span{font-size:13px}}
+
+#powerLink,#powerLesson a{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-weight:780}
+#powerLink{margin-left:auto;min-height:40px;padding:6px 13px;color:white;background:#20594c;border-radius:10px;font-size:15px}
+#powerLink svg,#powerPractice svg:first-child{width:20px;height:20px}
+.headline #help{margin-left:4px}
+#powerLesson{display:flex;align-items:center;justify-content:space-between;background:#edf8f2;border:1px solid #bfdfd2;border-radius:11px;margin:0 0 12px;color:#145141;font-size:15px}
+#powerLesson a{padding:9px 12px;min-height:42px}
+#powerLesson a:last-child{font-size:14px;gap:4px;color:#315f55}
+#powerLesson #powerPractice svg:last-child{width:15px;height:15px}
+#powerLink:hover{background:#133f36}
+#powerLesson a:hover{color:#893609;text-decoration:underline}
+@media(max-width:600px){
+ #powerLink{min-height:36px;font-size:13px;padding:6px 10px;gap:4px}
+ #powerLink svg{width:17px;height:17px}
+ #powerLesson,#powerLesson a:last-child{font-size:14px}
+ #powerLesson a{padding:8px;gap:4px}
+}
+@media(max-width:459px){.headline>span{display:none}}
+@media(max-width:330px){
+ #powerLink{padding-inline:7px}
+ #powerLink svg,#powerPractice svg:last-child,#powerLesson a:last-child svg{display:none}
+ .headline #help{margin-left:0}
+}
 </style>
 </head>
 <body>
@@ -432,6 +455,7 @@ body:has(#study[open]){overflow:hidden}
 </div></header>
 <main class="wrap">
  <div class="headline"><h1><em>보스</em> 공략</h1><span>15종 · 패턴 147개</span>
+ <a id="powerLink" href="./power.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M176,128a12,12,0,0,1-5.17,9.87l-52,36A12,12,0,0,1,100,164V92a12,12,0,0,1,18.83-9.87l52,36A12,12,0,0,1,176,128Zm60,0A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-24,0a84,84,0,1,0-84,84A84.09,84.09,0,0,0,212,128Z"/></svg>검마 3페 연습</a>
  <button id="help"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M144,180a16,16,0,1,1-16-16A16,16,0,0,1,144,180Zm92-52A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-24,0a84,84,0,1,0-84,84A84.09,84.09,0,0,0,212,128ZM128,64c-24.26,0-44,17.94-44,40v4a12,12,0,0,0,24,0v-4c0-8.82,9-16,20-16s20,7.18,20,16-9,16-20,16a12,12,0,0,0-12,12v8a12,12,0,0,0,23.73,2.56C158.31,137.88,172,122.37,172,104,172,81.94,152.26,64,128,64Z"/></svg> 보는 법</button></div>
  <nav id="tiers" aria-label="보스 묶음 선택"><button data-n="0">검밑솔 <span>8</span></button><button data-n="8">검은 마법사 ~ 벨로나 <span>7</span></button></nav>
  <nav id="bosses" aria-label="보스 선택"></nav>
@@ -457,6 +481,10 @@ body:has(#study[open]){overflow:hidden}
    <div class="caption"><div><span id="risk"></span><h3 id="pattern"></h3></div>
     <div class="toggle" role="group" aria-label="장면 선택"><button id="live" aria-controls="screen"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M176,128a12,12,0,0,1-5.17,9.87l-52,36A12,12,0,0,1,100,164V92a12,12,0,0,1,18.83-9.87l52,36A12,12,0,0,1,176,128Zm60,0A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-24,0a84,84,0,1,0-84,84A84.09,84.09,0,0,0,212,128Z"/></svg>실전 장면</button><button id="pre" aria-controls="board">공격 전</button><button id="post" aria-controls="board">대처 그림</button></div></div>
    <ol id="order" aria-label="한눈에 보는 대처 순서"></ol>
+   <div id="powerLesson" hidden>
+    <a id="powerPractice" href="./power.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M176,128a12,12,0,0,1-5.17,9.87l-52,36A12,12,0,0,1,100,164V92a12,12,0,0,1,18.83-9.87l52,36A12,12,0,0,1,176,128Zm60,0A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-24,0a84,84,0,1,0-84,84A84.09,84.09,0,0,0,212,128Z"/></svg><span id="practiceLabel">권능 피하기 연습</span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></a>
+    <a href="./power.gif" target="_blank" rel="noopener">비교 GIF <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></a>
+   </div>
    <div id="screen" hidden>
     <div id="viewer">
      <div id="frame"><div id="footage"></div><div id="loadMessage" role="status"></div></div>
@@ -2210,6 +2238,13 @@ function render(){
  const phase=b.phases[i];
  j=Math.max(0,phase.patterns.findIndex(p=>p.scene===parts[2]));
  pat=phase.patterns[j];
+ const thirdPhase=b.id==='blackmage'&&i===2;
+ $('powerLesson').hidden=!thirdPhase;
+ const destroy=thirdPhase&&pat.scene==='bm-destroy';
+ const practiceURL='./power.html'+(destroy?'#destroy':'#create');
+ $('powerLink').href=practiceURL;
+ $('powerPractice').href=practiceURL;
+ set('practiceLabel',destroy?'파괴의 권능 연습':thirdPhase&&pat.scene==='bm-create'?'창조의 권능 연습':'권능 피하기 연습');
  let list=all(b);total=list.length;idx=list.findIndex(m=>m.i===i&&m.j===j);
  document.title=b.mode+' '+b.name+' · '+phase.title+' '+pat.name+' | 메이프루';
  drawNavigation(previous);
