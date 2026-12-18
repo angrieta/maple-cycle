@@ -1399,8 +1399,13 @@ function paintAttack(d,actor){
   break}
  case 'picture':
   for(let i=0;i<4;i++){
-   const x=i===2?T:W*(.13+i*.247);rect(x-23,98,46,67,gold);rect(x-21,100,42,63,i===2?'#16091e22':black);
-   if(i===2){if(!miss)swing(x,147,32,cyan,h)}
+   const x=i===2?T:W*(.13+i*.247);
+   // Draw only the frame over the bird. An opaque backing would hide the answer.
+   fade(ease(t,1.5,2.05),()=>{
+    for(const s of [-1,1]){rect(x+34*s-1,87,3,82,gold);rect(x-35,127+40*s,71,3,ivory)}
+    if(i!==2)rect(x-32,90,65,77,black);
+    if(i===2&&!miss)fade(h,()=>swing(x,157,27,cyan,.68))
+   })
   }break;
  case 'sector':
   for(let i=0;i<3;i++){
@@ -2217,14 +2222,14 @@ const arenaCast=(()=>{
   }
   if(id==='ka-wing'||id==='ka-picture'){
    const hiding=id==='ka-picture',q=hiding?ease(t,1.44,2.11):0;
-   translate(mix(240,T,q),mix(104,128,q),()=>{
+   translate(mix(240,T,q),mix(126,140,q),()=>{
     featherFan(t,themes.seren,true,wave(t,1.3,4.1,.51));
     for(let i=-2;i<=2;i++)plumage(i*4,-29,55,9,PI/2-i*.27,edge,gold,sun);
     disk(0,-37,21,28,ink);disk(0,-37,18,25,gold);disk(0,-34,13,19,sun);
     disk(0,-61,23,21,ink);disk(0,-62,21,18,sun);
     both(()=>{plumage(12,-72,23,6,-.91,gold,sun,milk);gem(10,-61,8,7,edge);gem(9,-61,4,5,ink);spark(11,-62,3);pin(12,-9,4,gold)});
     gem(0,-53,6,9,edge);gem(0,-55,5,6,milk)
-   },1-.79*q,1-.79*q);
+   },1-.62*q,1-.62*q);
    return
   }
   if(b==='kaling'&&['ka-smog','ka-chase','ka-coil','ka-shock'].includes(id)){
@@ -5674,8 +5679,13 @@ function paintAttack(d,actor){
   break}
  case 'picture':
   for(let i=0;i<4;i++){
-   const x=i===2?T:W*(.13+i*.247);rect(x-23,98,46,67,gold);rect(x-21,100,42,63,i===2?'#16091e22':black);
-   if(i===2){if(!miss)swing(x,147,32,cyan,h)}
+   const x=i===2?T:W*(.13+i*.247);
+   // Draw only the frame over the bird. An opaque backing would hide the answer.
+   fade(ease(t,1.5,2.05),()=>{
+    for(const s of [-1,1]){rect(x+34*s-1,87,3,82,gold);rect(x-35,127+40*s,71,3,ivory)}
+    if(i!==2)rect(x-32,90,65,77,black);
+    if(i===2&&!miss)fade(h,()=>swing(x,157,27,cyan,.68))
+   })
   }break;
  case 'sector':
   for(let i=0;i<3;i++){
